@@ -62,7 +62,7 @@ class MovieListCreateView(generics.ListCreateAPIView):
         platform = self.request.query_params.get("platform")
         if platform:
             queryset = queryset.filter(platform_id=platform)
-        titlemy = self.request.query_params.get("title")
+        title = self.request.query_params.get("title")
         if title:
             queryset = queryset.filter(title__icontains=title)
         return queryset
